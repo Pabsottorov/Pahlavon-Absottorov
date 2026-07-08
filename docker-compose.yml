@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  bot:
+    build: .
+    command: python -m main
+    env_file:
+      - .env
+    ports:
+      - "10000:10000"
+    volumes:
+      - ./data:/app/data
+    restart: always

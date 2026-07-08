@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: notary-appeal-bot
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m main
+    healthCheckPath: /health
+    envVars:
+      - key: MAIN_ADMIN_ID
+        sync: false
+      - key: ADMIN_CHAT_IDS
+        sync: false
+      - key: BOT_TOKEN
+        sync: false
+      - key: WEBHOOK_PATH
+        value: /webhook
+      - key: WEBHOOK_SECRET
+        generateValue: true
